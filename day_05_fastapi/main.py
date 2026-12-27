@@ -2,7 +2,7 @@ from fastapi import FastAPI
 
 app = FastAPI()
 
-
+user = []
 
 @app.get('/')
 def home():
@@ -11,8 +11,15 @@ def home():
 
 @app.get('/about')
 def about():
-    return {
+    return {user.json()}
+
+@app.post('/adduser')
+def adduser():
+    user.append({
         "name":"Anurag kumar",
         "age":36,
-        "address":"new delhi"
+        "role":"python developer"
     }
+    )
+    return user
+
